@@ -3,439 +3,157 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Support — The Daily Steps</title>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <title>Support · The Daily Steps</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,500;1,9..144,700&family=Nunito:wght@400;600;800&family=Patrick+Hand&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --bg: #f0f7ff;
-      --surface: #ffffff;
-      --ink: #0d2d5e;
-      --muted: #4a6080;
-      --accent: #2563eb;
-      --accent-light: #dbeafe;
-      --accent2: #ec4899;
-      --border: #cce0f5;
-      --step: #e8f4ff;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: 'DM Sans', sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.6;
-      min-height: 100vh;
-    }
-
-    /* ── HERO ── */
-    header {
-      background: #0d2d5e;
-      color: #fff;
-      padding: 72px 24px 60px;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    header::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse 80% 60% at 50% 120%, #3b82f655, transparent);
-    }
-
-    .badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent-light);
-      background: #2563eb33;
-      border: 1px solid #2563eb88;
-      padding: 4px 14px;
-      border-radius: 20px;
-      margin-bottom: 20px;
-      position: relative;
-    }
-
-    header h1 {
-      font-family: 'DM Serif Display', serif;
-      font-size: clamp(2.4rem, 6vw, 3.6rem);
-      font-weight: 400;
-      line-height: 1.15;
-      position: relative;
-      margin-bottom: 12px;
-    }
-
-    header h1 em {
-      font-style: italic;
-      color: #f9a8d4;
-    }
-
-    header p {
-      color: #a09d98;
-      font-size: 1rem;
-      font-weight: 300;
-      position: relative;
-    }
-
-    /* ── STEP COUNTER DECORATION ── */
-    .steps-row {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 36px;
-      position: relative;
-    }
-
-    .step-pill {
-      background: #ffffff14;
-      border: 1px solid #ffffff22;
-      border-radius: 20px;
-      padding: 6px 14px;
-      font-size: 12px;
-      color: #ffffff99;
-      font-weight: 500;
-    }
-
-    .step-pill.active {
-      background: linear-gradient(135deg, #3b82f6, #ec4899);
-      border-color: #ec4899;
-      color: #fff;
-    }
-
-    /* ── LAYOUT ── */
-    main {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 64px 24px 80px;
-    }
-
-    /* ── CONTACT CARD ── */
-    .contact-card {
-      background: linear-gradient(135deg, #3b82f6, #ec4899);
-      color: #fff;
-      border-radius: 16px;
-      padding: 36px 40px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      margin-bottom: 56px;
-      flex-wrap: wrap;
-    }
-
-    .contact-card h2 {
-      font-family: 'DM Serif Display', serif;
-      font-size: 1.5rem;
-      font-weight: 400;
-      margin-bottom: 4px;
-    }
-
-    .contact-card p {
-      font-size: 0.875rem;
-      opacity: 0.8;
-    }
-
-    .contact-btn {
-      display: inline-block;
-      background: #fff;
-      color: var(--accent);
-      font-weight: 600;
-      font-size: 0.875rem;
-      padding: 12px 24px;
-      border-radius: 8px;
-      text-decoration: none;
-      white-space: nowrap;
-      transition: transform 0.15s, box-shadow 0.15s;
-      border: none;
-      cursor: pointer;
-      font-family: 'DM Sans', sans-serif;
-    }
-
-    .contact-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px #00000022;
-    }
-
-    /* ── SECTION HEADING ── */
-    .section-label {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 24px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .section-label::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: var(--border);
-    }
-
-    /* ── FAQ ── */
-    .faq-list {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      margin-bottom: 56px;
-    }
-
-    details {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      transition: box-shadow 0.2s;
-    }
-
-    details:hover {
-      box-shadow: 0 4px 16px #00000009;
-    }
-
-    details[open] {
-      box-shadow: 0 4px 20px #00000012;
-    }
-
-    summary {
-      padding: 20px 24px;
-      font-weight: 500;
-      font-size: 0.9375rem;
-      cursor: pointer;
-      list-style: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      user-select: none;
-    }
-
+    :root { --paper:#FBF3E6; --card:#fff; --ink:#4A3328; --ink-soft:#6E5446; --ink-quiet:#7A5A48; --rule:#D9C7B3;
+      --rose:#C2536B; --rose-deep:#9E3550; --blush:#FFD6DE; --lavender:#F3ECFA; --lavender-ink:#6C4F95; --mint:#DDF1E8; --butter:#FFF0C2; }
+    body { font: 16px/1.65 "Nunito", system-ui, sans-serif; background: var(--paper); color: var(--ink); }
+    a { color: inherit; }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 0 24px; }
+    nav { position: sticky; top: 0; z-index: 10; background: rgba(251,243,230,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule); }
+    nav .wrap { max-width: 1080px; display: flex; align-items: center; justify-content: space-between; height: 62px; }
+    .nav-logo { font: 26px "UnifrakturMaguntia", serif; text-decoration: none; }
+    .nav-links { display: flex; gap: 26px; list-style: none; }
+    .nav-links a { font: 800 13px "Nunito"; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; color: var(--ink-quiet); }
+    .nav-links a:hover, .nav-links a.here { color: var(--rose); }
+    header { padding: 40px 0 10px; text-align: center; }
+    .masthead { font: clamp(40px, 8vw, 72px)/1.05 "UnifrakturMaguntia", serif; }
+    .dateline { display: flex; justify-content: space-between; gap: 12px; border-top: 3px double var(--ink); border-bottom: 1px solid var(--ink);
+      padding: 8px 0; margin-top: 10px; font: 800 12px "Nunito"; letter-spacing: .1em; text-transform: uppercase; }
+    .dateline .mid { color: var(--rose); }
+    h1 { font: 800 clamp(32px, 5vw, 44px)/1.1 "Fraunces", serif; margin: 30px 0 6px; }
+    .deck { font: italic 500 19px/1.4 "Fraunces", serif; color: var(--ink-soft); }
+    main { padding: 30px 0 70px; }
+    .card { background: var(--card); border: 1.5px solid var(--ink); border-radius: 12px; padding: 28px 30px; margin-bottom: 18px; box-shadow: 0 4px 0 var(--ink); }
+    .num { display: inline-block; font: 800 11px "Nunito"; letter-spacing: .1em; color: var(--rose-deep); background: var(--blush); padding: 4px 9px; border-radius: 5px; margin-bottom: 10px; }
+    .card h2 { font: 800 24px/1.2 "Fraunces", serif; margin-bottom: 12px; }
+    .card h3 { font: 800 15px "Nunito"; margin: 18px 0 6px; }
+    .card p { color: var(--ink-soft); margin-bottom: 10px; }
+    .card p:last-child { margin-bottom: 0; }
+    .card ul { list-style: none; margin: 6px 0 12px; }
+    .card li { position: relative; padding-left: 20px; color: var(--ink-soft); margin-bottom: 6px; }
+    .card li::before { content: "\2726"; position: absolute; left: 0; color: var(--rose); font-size: 12px; top: 3px; }
+    .box { border-radius: 8px; padding: 14px 18px; margin: 14px 0; border: 1.5px dashed; }
+    .box p { margin: 0 !important; color: var(--ink) !important; }
+    .box.rose { background: var(--blush); border-color: var(--rose); }
+    .box.lav { background: var(--lavender); border-color: var(--lavender-ink); }
+    code { font: 14px "SF Mono", ui-monospace, monospace; background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; padding: 1px 5px; }
+    .ticket { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: italic 700 17px "Fraunces", serif; color: #fff; background: var(--rose);
+      border: 2px solid var(--ink); border-radius: 10px; padding: 12px 22px; box-shadow: 0 4px 0 var(--ink); transition: transform .08s, box-shadow .08s; }
+    .ticket:hover { transform: translateY(1px); box-shadow: 0 3px 0 var(--ink); }
+    .contact { text-align: center; background: var(--lavender); }
+    .contact h2 { margin-bottom: 4px; }
+    .contact p { margin-bottom: 16px !important; }
+    footer { border-top: 3px double var(--ink); padding: 30px 0 40px; text-align: center; font-size: 14px; color: var(--ink-quiet); }
+    footer .logo { font: 30px "UnifrakturMaguntia"; color: var(--ink); }
+    footer .links { display: flex; gap: 26px; justify-content: center; flex-wrap: wrap; margin: 10px 0 12px; }
+    footer a { font-weight: 800; text-decoration: none; }
+    footer a:hover { color: var(--rose); }
+    details { background: var(--card); border: 1.5px solid var(--ink); border-radius: 10px; margin-bottom: 12px; box-shadow: 0 3px 0 var(--ink); }
+    summary { cursor: pointer; list-style: none; padding: 16px 20px; font: 800 19px/1.3 "Fraunces", serif; display: flex; justify-content: space-between; gap: 12px; }
     summary::-webkit-details-marker { display: none; }
-
-    summary::after {
-      content: '+';
-      font-size: 1.25rem;
-      color: var(--accent);
-      font-weight: 300;
-      flex-shrink: 0;
-      transition: transform 0.2s;
-    }
-
-    details[open] summary::after {
-      transform: rotate(45deg);
-    }
-
-    .faq-body {
-      padding: 0 24px 20px;
-      color: var(--muted);
-      font-size: 0.9rem;
-      line-height: 1.7;
-      border-top: 1px solid var(--border);
-      padding-top: 16px;
-    }
-
-    .faq-body code {
-      background: var(--step);
-      border-radius: 4px;
-      padding: 1px 6px;
-      font-size: 0.85em;
-      font-family: 'SF Mono', 'Fira Code', monospace;
-      color: var(--ink);
-    }
-
-    /* ── TIPS GRID ── */
-    .tips-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 16px;
-      margin-bottom: 56px;
-    }
-
-    .tip-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px;
-    }
-
-    .tip-icon {
-      font-size: 1.5rem;
-      margin-bottom: 12px;
-    }
-
-    .tip-card h3 {
-      font-size: 0.875rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    .tip-card p {
-      font-size: 0.825rem;
-      color: var(--muted);
-      line-height: 1.6;
-    }
-
-    /* ── FOOTER ── */
-    footer {
-      text-align: center;
-      padding: 32px 24px;
-      border-top: 1px solid var(--border);
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    footer a {
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 500;
-    }
-
-    footer a:hover { text-decoration: underline; }
-
-    /* ── ANIMATIONS ── */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(16px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    header > * { animation: fadeUp 0.5s ease both; }
-    header .badge         { animation-delay: 0.05s; }
-    header h1             { animation-delay: 0.1s; }
-    header > p            { animation-delay: 0.15s; }
-    header .steps-row     { animation-delay: 0.2s; }
-
-    @media (max-width: 520px) {
-      .contact-card { flex-direction: column; text-align: center; }
-      .contact-btn { width: 100%; text-align: center; }
-    }
+    summary::after { content: "\203A"; font-size: 24px; color: var(--rose); transition: transform .2s; }
+    details[open] summary::after { transform: rotate(90deg); }
+    .faq-body { padding: 0 20px 18px; color: var(--ink-soft); }
+    .label { font: 800 12px "Nunito"; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-quiet); margin: 34px 0 14px; padding-bottom: 8px; border-bottom: 3px double var(--ink); }
+    .tips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .tip { background: var(--card); border: 1.5px solid var(--ink); border-radius: 10px; padding: 18px; }
+    .tip h3 { font: 800 17px "Fraunces", serif; margin-bottom: 4px; }
+    .tip p { font-size: 14.5px; color: var(--ink-soft); }
+    @media (max-width: 640px) { .nav-links { display: none; } .tips { grid-template-columns: 1fr; } .card { padding: 22px 20px; } .dateline .hide-sm { display: none; } }
   </style>
 </head>
 <body>
-
+<nav>
+  <div class="wrap">
+    <a class="nav-logo" href="./index.html">The Daily Steps</a>
+    <ul class="nav-links">
+      <li><a href="./index.html">Home</a></li>
+      <li><a href="./support.html" class="here">Support</a></li>
+      <li><a href="./privacy.html">Privacy</a></li>
+    </ul>
+  </div>
+</nav>
 <header>
-  <div class="badge">Support Center</div>
-  <h1>The <em>Daily</em> Steps</h1>
-  <p>Step Goals. Weekly Progress.</p>
-  <div class="steps-row">
-    <span class="step-pill">2,500</span>
-    <span class="step-pill">5,000</span>
-    <span class="step-pill active">7,500 ✓</span>
-    <span class="step-pill">10,000</span>
+  <div class="wrap">
+    <div class="masthead">The Daily Steps</div>
+    <div class="dateline"><span>Section H</span><span class="mid">The Help Desk</span><span class="hide-sm">Open daily</span></div>
+    <h1>Need a Hand? Pip's on It.</h1>
+    <p class="deck">Answers to common questions, and a direct line to the editor.</p>
   </div>
 </header>
-
 <main>
-
-  <!-- Contact -->
-  <div class="contact-card">
-    <div>
-      <h2>Need help?</h2>
-      <p>We typically respond within 48 hours.</p>
-    </div>
-    <div>
-      <button class="contact-btn" onclick="document.getElementById('email-reveal').style.display='block'; this.style.display='none';">Email Support</button>
-      <div id="email-reveal" style="display:none; margin-top:12px; background:#ffffff22; border-radius:8px; padding:12px 16px; font-size:0.875rem; line-height:1.6;">
-        📧 Send me an email to:<br><strong><a href="mailto:thedailystepsapp@gmail.com" style="color:#fff; text-decoration:underline;">thedailystepsapp@gmail.com</a></strong>
-      </div>
-    </div>
+  <div class="wrap">
+  <div class="card contact">
+    <h2>Write to the editor</h2>
+    <p>We usually reply within 48 hours.</p>
+    <a class="ticket" href="mailto:thedailystepsapp@gmail.com">Email support</a>
   </div>
 
-  <!-- FAQ -->
-  <div class="section-label">Frequently Asked Questions</div>
+  <div class="label">Frequently asked questions</div>
+  <details>
+    <summary>How do I change my step goal?</summary>
+    <div class="faq-body">On the Front Page, tap <strong>Change goal ›</strong>. You can also open the <strong>Me</strong> tab and tap <strong>Edit goal ›</strong>. Every change is logged in your goal history.</div>
+  </details>
+  <details>
+    <summary>How do rest days work?</summary>
+    <div class="faq-body">On the <strong>Me</strong> tab, tap the days of the week you want off. On a rest day the paper still prints (Pip runs a cozy Day Off edition) and your streak stays safe.</div>
+  </details>
+  <details>
+    <summary>Why isn't the app counting my steps?</summary>
+    <div class="faq-body">The Daily Steps reads your steps from Apple Health. Open the <strong>Health</strong> app → <code>Sharing → Apps → The Daily Steps</code> and make sure <strong>Steps</strong> and <strong>Flights Climbed</strong> are turned on.</div>
+  </details>
+  <details>
+    <summary>My step count doesn't match Apple Health. Why?</summary>
+    <div class="faq-body">The app shows the same total as Apple Health, but it can take a few minutes to catch up, especially if your iPhone or Apple Watch hasn't synced yet. Open the app again in a moment and it will refresh.</div>
+  </details>
+  <details>
+    <summary>Why is my front page or Archive empty?</summary>
+    <div class="faq-body">Your first front page prints the morning after your first day with steps. If you're new, walk today and check back tomorrow. Days before you started don't have papers.</div>
+  </details>
+  <details>
+    <summary>Where do the comics and gossip come from?</summary>
+    <div class="faq-body">The editor writes a new comic and Gossip Column each morning, and every reader gets the same one. With no internet, Pip fills in with one of his own.</div>
+  </details>
+  <details>
+    <summary>Can I send a gossip tip?</summary>
+    <div class="faq-body">Yes! At the bottom of the Gossip Column, use <strong>Got a Tip?</strong> to send a short scoop with up to 3 photos. Only the editor reads tips, and the best ones make the paper.</div>
+  </details>
+  <details>
+    <summary>How do I add the widgets?</summary>
+    <div class="faq-body">Touch and hold your Home Screen, tap <strong>Edit</strong> → <strong>Add Widget</strong>, and search for <strong>The Daily Steps</strong>. Choose Today's Edition or the Gossip Column. There are Lock Screen widgets too.</div>
+  </details>
+  <details>
+    <summary>How do I see Pip's tour again?</summary>
+    <div class="faq-body">Open the <strong>Me</strong> tab and tap <strong>Replay Pip's tips ›</strong>. Pip will show you around the next time you open the Front Page.</div>
+  </details>
+  <details>
+    <summary>How do I delete my data?</summary>
+    <div class="faq-body">Deleting the app removes everything stored on your phone. To delete a gossip tip you sent, email us with roughly when you sent it and what it said.</div>
+  </details>
 
-  <div class="faq-list">
-
-    <details>
-      <summary>How do I change my step goal?</summary>
-      <div class="faq-body">
-        Open the Settings view from the top right corner of the app and change your step goal from there.
-      </div>
-    </details>
-
-    <details>
-      <summary>Why isn't the app counting my steps?</summary>
-      <div class="faq-body">
-        Make sure HealthKit permission is enabled. Go to <code>Settings → Privacy & Security → Health → The Daily Steps</code> and confirm that Read access is turned on for Steps.
-      </div>
-    </details>
-
-    <details>
-      <summary>My step count doesn't match Apple Health — why?</summary>
-      <div class="faq-body">
-        The Daily Steps pulls step data directly from Apple Health. If your count looks off, open the Health app and check that your iPhone or Apple Watch is recording steps correctly. It can sometimes take a few minutes to sync.
-      </div>
-    </details>
-
-    <details>
-      <summary>How do I reset my weekly progress?</summary>
-      <div class="faq-body">
-        Weekly progress resets automatically every Monday. If something looks wrong, try closing and reopening the app. If the issue persists, contact us below.
-      </div>
-    </details>
-
-    <details>
-      <summary>Why isn't my data syncing across my devices?</summary>
-      <div class="faq-body">
-        Make sure iCloud is enabled for The Daily Steps. Go to <code>Settings → [Your Name] → iCloud</code> and check that The Daily Steps is toggled on. Both devices must be signed into the same iCloud account.
-      </div>
-    </details>
-
-    <details>
-      <summary>How do I join a challenge?</summary>
-      <div class="faq-body">
-        Tap the <strong>Challenges</strong> tab at the bottom of the screen, browse available challenges, and tap <strong>Enroll</strong> to join one. Push yourself further!
-      </div>
-    </details>
-
-    <details>
-      <summary>How do I delete my data?</summary>
-      <div class="faq-body">
-        Uninstalling The Daily Steps removes all local data. To remove iCloud data, go to <code>Settings → [Your Name] → iCloud → Manage Account Storage</code> and select The Daily Steps.
-      </div>
-    </details>
-
+  <div class="label">Pip's walking tips</div>
+  <div class="tips">
+    <div class="tip"><h3>Start a little easy</h3><p>A goal you hit most days beats a big one you miss. Raise it once it feels easy.</p></div>
+    <div class="tip"><h3>Take the stairs</h3><p>Floors climbed make the paper. The elevator will get over it.</p></div>
+    <div class="tip"><h3>Plan your rest days</h3><p>Pick them on the Me tab so your streak stays safe while you recharge.</p></div>
   </div>
-
-  <!-- Quick Tips -->
-  <div class="section-label">Quick Tips</div>
-
-  <div class="tips-grid">
-    <div class="tip-card">
-      <div class="tip-icon">🏃</div>
-      <h3>Start small</h3>
-      <p>Set a goal just above your current average and increase it gradually each week.</p>
-    </div>
-    <div class="tip-card">
-      <div class="tip-icon">⌚</div>
-      <h3>Pair with Apple Watch</h3>
-      <p>For the most accurate step count, wear your Apple Watch throughout the day.</p>
-    </div>
-    <div class="tip-card">
-      <div class="tip-icon">📊</div>
-      <h3>Check weekly trends</h3>
-      <p>Review your weekly progress every Monday to stay motivated and adjust your goal.</p>
-    </div>
   </div>
-
 </main>
-
 <footer>
-  <p>
-    <strong>The Daily Steps</strong> &nbsp;·&nbsp;
-    <a href="./privacy.html">Privacy Policy</a> &nbsp;·&nbsp;
-    <a href="mailto:thedailystepsapp@gmail.com">thedailystepsapp@gmail.com</a>
-  </p>
-  <p style="margin-top: 8px;">© 2026 The Daily Steps. All rights reserved.</p>
+  <div class="wrap">
+    <div class="logo">The Daily Steps</div>
+    <div class="links">
+      <a href="https://apps.apple.com/us/app/thedailysteps/id6759303366" target="_blank" rel="noopener">App Store</a>
+      <a href="./support.html">Support</a>
+      <a href="./privacy.html">Privacy Policy</a>
+      <a href="mailto:thedailystepsapp@gmail.com">thedailystepsapp@gmail.com</a>
+    </div>
+    <p>© 2026 The Daily Steps. Reported by Pip, staff pigeon.</p>
+  </div>
 </footer>
-
 </body>
 </html>

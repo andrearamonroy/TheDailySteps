@@ -3,383 +3,106 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy — The Daily Steps</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <title>Privacy Policy · The Daily Steps</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,500;1,9..144,700&family=Nunito:wght@400;600;800&family=Patrick+Hand&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --blue-light: #dce8f5;
-      --blue-mid: #b8d0ed;
-      --lavender: #e0d9f0;
-      --orange: #f97316;
-      --orange-light: #fff0e6;
-      --ink: #1a1a2a;
-      --muted: #6b7280;
-      --surface: #f4f7fc;
-      --white: #ffffff;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: 'Nunito', sans-serif;
-      background: var(--surface);
-      color: var(--ink);
-      overflow-x: hidden;
-    }
-
-    /* ── NAV ── */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 16px 40px;
-      background: rgba(244,247,252,0.9);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(180,200,230,0.4);
-    }
-
-    .nav-logo {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.2rem;
-      color: var(--ink);
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .nav-logo em {
-      font-style: italic;
-      font-weight: 400;
-      font-size: 1rem;
-      color: var(--muted);
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 28px;
-      list-style: none;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      color: var(--muted);
-      font-size: 0.875rem;
-      font-weight: 600;
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover { color: var(--ink); }
-
-    /* ── HERO ── */
-    header {
-      padding: 140px 40px 60px;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-      background: var(--ink);
-      color: #fff;
-    }
-
-    .blob {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(70px);
-      opacity: 0.5;
-      pointer-events: none;
-    }
-
-    header .blob:nth-child(1) {
-      width: 400px; height: 400px;
-      background: #2a4a8a;
-      top: -100px; left: -100px;
-    }
-
-    header .blob:nth-child(2) {
-      width: 350px; height: 350px;
-      background: #6040a0;
-      top: -80px; right: -80px;
-    }
-
-    .header-inner { position: relative; z-index: 1; }
-
-    .header-badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      background: rgba(220,232,245,0.15);
-      border: 1px solid rgba(220,232,245,0.3);
-      color: var(--blue-light);
-      padding: 5px 16px;
-      border-radius: 20px;
-      margin-bottom: 20px;
-    }
-
-    header h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(2.5rem, 5vw, 4rem);
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
-
-    header h1 em {
-      font-style: italic;
-      font-weight: 400;
-      color: #93c5fd;
-    }
-
-    header p {
-      color: rgba(255,255,255,0.55);
-      font-size: 0.9rem;
-      font-weight: 400;
-    }
-
-    /* ── MAIN CONTENT ── */
-    main {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 64px 24px 80px;
-    }
-
-    /* ── SECTION ── */
-    .policy-section {
-      background: var(--white);
-      border-radius: 16px;
-      padding: 36px 40px;
-      margin-bottom: 16px;
-      border: 1px solid rgba(180,200,230,0.3);
-      box-shadow: 0 2px 12px rgba(26,26,42,0.04);
-    }
-
-    .section-number {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #fff;
-      background: var(--ink);
-      padding: 3px 10px;
-      border-radius: 20px;
-      margin-bottom: 12px;
-    }
-
-    .policy-section h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.4rem;
-      font-weight: 700;
-      margin-bottom: 16px;
-      color: var(--ink);
-    }
-
-    .policy-section h3 {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--ink);
-      margin: 20px 0 8px;
-    }
-
-    .policy-section p {
-      font-size: 0.9rem;
-      color: var(--muted);
-      line-height: 1.75;
-      margin-bottom: 12px;
-    }
-
-    .policy-section p:last-child { margin-bottom: 0; }
-
-    .policy-section ul {
-      list-style: none;
-      margin: 8px 0 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .policy-section ul li {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      font-size: 0.9rem;
-      color: var(--muted);
-      line-height: 1.6;
-    }
-
-    .policy-section ul li::before {
-      content: '✦';
-      color: var(--blue-mid);
-      flex-shrink: 0;
-      margin-top: 2px;
-      font-size: 0.75rem;
-    }
-
-    /* ── HIGHLIGHT BOX ── */
-    .highlight-box {
-      background: var(--blue-light);
-      border-left: 4px solid var(--blue-mid);
-      border-radius: 0 10px 10px 0;
-      padding: 16px 20px;
-      margin: 16px 0;
-    }
-
-    .highlight-box p {
-      color: #1a3a6a;
-      font-size: 0.875rem;
-      line-height: 1.65;
-      margin: 0;
-    }
-
-    /* ── ORANGE HIGHLIGHT ── */
-    .orange-box {
-      background: var(--orange-light);
-      border-left: 4px solid var(--orange);
-      border-radius: 0 10px 10px 0;
-      padding: 16px 20px;
-      margin: 16px 0;
-    }
-
-    .orange-box p {
-      color: #7a3000;
-      font-size: 0.875rem;
-      line-height: 1.65;
-      margin: 0;
-    }
-
-    /* ── CONTACT CARD ── */
-    .contact-card {
-      background: var(--ink);
-      color: #fff;
-      border-radius: 16px;
-      padding: 36px 40px;
-      text-align: center;
-      margin-bottom: 16px;
-    }
-
-    .contact-card h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.6rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .contact-card h2 em {
-      font-style: italic;
-      font-weight: 400;
-      color: #93c5fd;
-    }
-
-    .contact-card p {
-      color: rgba(255,255,255,0.6);
-      font-size: 0.9rem;
-      margin-bottom: 24px;
-    }
-
-    .contact-email {
-      display: inline-block;
-      background: var(--blue-light);
-      color: var(--ink);
-      font-weight: 700;
-      font-size: 0.9rem;
-      padding: 12px 28px;
-      border-radius: 50px;
-      text-decoration: none;
-      transition: transform 0.2s;
-    }
-
-    .contact-email:hover { transform: translateY(-2px); }
-
-    /* ── FOOTER ── */
-    footer {
-      background: var(--ink);
-      color: rgba(255,255,255,0.5);
-      padding: 40px;
-      text-align: center;
-      font-size: 0.85rem;
-    }
-
-    footer a {
-      color: rgba(255,255,255,0.7);
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    footer a:hover { color: #fff; }
-
-    .footer-links {
-      display: flex;
-      justify-content: center;
-      gap: 32px;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-    }
-
-    /* ── ANIMATIONS ── */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    .header-badge { animation: fadeUp 0.5s ease both 0.1s; }
-    header h1     { animation: fadeUp 0.5s ease both 0.2s; }
-    header p      { animation: fadeUp 0.5s ease both 0.3s; }
-
-    @media (max-width: 600px) {
-      nav { padding: 16px 20px; }
-      .nav-links { display: none; }
-      header { padding: 120px 24px 48px; }
-      main { padding: 40px 16px 60px; }
-      .policy-section { padding: 24px 20px; }
-      .contact-card { padding: 28px 20px; }
-      footer { padding: 32px 20px; }
-    }
+    :root { --paper:#FBF3E6; --card:#fff; --ink:#4A3328; --ink-soft:#6E5446; --ink-quiet:#7A5A48; --rule:#D9C7B3;
+      --rose:#C2536B; --rose-deep:#9E3550; --blush:#FFD6DE; --lavender:#F3ECFA; --lavender-ink:#6C4F95; --mint:#DDF1E8; --butter:#FFF0C2; }
+    body { font: 16px/1.65 "Nunito", system-ui, sans-serif; background: var(--paper); color: var(--ink); }
+    a { color: inherit; }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 0 24px; }
+    nav { position: sticky; top: 0; z-index: 10; background: rgba(251,243,230,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule); }
+    nav .wrap { max-width: 1080px; display: flex; align-items: center; justify-content: space-between; height: 62px; }
+    .nav-logo { font: 26px "UnifrakturMaguntia", serif; text-decoration: none; }
+    .nav-links { display: flex; gap: 26px; list-style: none; }
+    .nav-links a { font: 800 13px "Nunito"; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; color: var(--ink-quiet); }
+    .nav-links a:hover, .nav-links a.here { color: var(--rose); }
+    header { padding: 40px 0 10px; text-align: center; }
+    .masthead { font: clamp(40px, 8vw, 72px)/1.05 "UnifrakturMaguntia", serif; }
+    .dateline { display: flex; justify-content: space-between; gap: 12px; border-top: 3px double var(--ink); border-bottom: 1px solid var(--ink);
+      padding: 8px 0; margin-top: 10px; font: 800 12px "Nunito"; letter-spacing: .1em; text-transform: uppercase; }
+    .dateline .mid { color: var(--rose); }
+    h1 { font: 800 clamp(32px, 5vw, 44px)/1.1 "Fraunces", serif; margin: 30px 0 6px; }
+    .deck { font: italic 500 19px/1.4 "Fraunces", serif; color: var(--ink-soft); }
+    main { padding: 30px 0 70px; }
+    .card { background: var(--card); border: 1.5px solid var(--ink); border-radius: 12px; padding: 28px 30px; margin-bottom: 18px; box-shadow: 0 4px 0 var(--ink); }
+    .num { display: inline-block; font: 800 11px "Nunito"; letter-spacing: .1em; color: var(--rose-deep); background: var(--blush); padding: 4px 9px; border-radius: 5px; margin-bottom: 10px; }
+    .card h2 { font: 800 24px/1.2 "Fraunces", serif; margin-bottom: 12px; }
+    .card h3 { font: 800 15px "Nunito"; margin: 18px 0 6px; }
+    .card p { color: var(--ink-soft); margin-bottom: 10px; }
+    .card p:last-child { margin-bottom: 0; }
+    .card ul { list-style: none; margin: 6px 0 12px; }
+    .card li { position: relative; padding-left: 20px; color: var(--ink-soft); margin-bottom: 6px; }
+    .card li::before { content: "\2726"; position: absolute; left: 0; color: var(--rose); font-size: 12px; top: 3px; }
+    .box { border-radius: 8px; padding: 14px 18px; margin: 14px 0; border: 1.5px dashed; }
+    .box p { margin: 0 !important; color: var(--ink) !important; }
+    .box.rose { background: var(--blush); border-color: var(--rose); }
+    .box.lav { background: var(--lavender); border-color: var(--lavender-ink); }
+    code { font: 14px "SF Mono", ui-monospace, monospace; background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; padding: 1px 5px; }
+    .ticket { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: italic 700 17px "Fraunces", serif; color: #fff; background: var(--rose);
+      border: 2px solid var(--ink); border-radius: 10px; padding: 12px 22px; box-shadow: 0 4px 0 var(--ink); transition: transform .08s, box-shadow .08s; }
+    .ticket:hover { transform: translateY(1px); box-shadow: 0 3px 0 var(--ink); }
+    .contact { text-align: center; background: var(--lavender); }
+    .contact h2 { margin-bottom: 4px; }
+    .contact p { margin-bottom: 16px !important; }
+    footer { border-top: 3px double var(--ink); padding: 30px 0 40px; text-align: center; font-size: 14px; color: var(--ink-quiet); }
+    footer .logo { font: 30px "UnifrakturMaguntia"; color: var(--ink); }
+    footer .links { display: flex; gap: 26px; justify-content: center; flex-wrap: wrap; margin: 10px 0 12px; }
+    footer a { font-weight: 800; text-decoration: none; }
+    footer a:hover { color: var(--rose); }
+    details { background: var(--card); border: 1.5px solid var(--ink); border-radius: 10px; margin-bottom: 12px; box-shadow: 0 3px 0 var(--ink); }
+    summary { cursor: pointer; list-style: none; padding: 16px 20px; font: 800 19px/1.3 "Fraunces", serif; display: flex; justify-content: space-between; gap: 12px; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "\203A"; font-size: 24px; color: var(--rose); transition: transform .2s; }
+    details[open] summary::after { transform: rotate(90deg); }
+    .faq-body { padding: 0 20px 18px; color: var(--ink-soft); }
+    .label { font: 800 12px "Nunito"; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-quiet); margin: 34px 0 14px; padding-bottom: 8px; border-bottom: 3px double var(--ink); }
+    .tips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .tip { background: var(--card); border: 1.5px solid var(--ink); border-radius: 10px; padding: 18px; }
+    .tip h3 { font: 800 17px "Fraunces", serif; margin-bottom: 4px; }
+    .tip p { font-size: 14.5px; color: var(--ink-soft); }
+    @media (max-width: 640px) { .nav-links { display: none; } .tips { grid-template-columns: 1fr; } .card { padding: 22px 20px; } .dateline .hide-sm { display: none; } }
   </style>
 </head>
 <body>
-
-<!-- NAV -->
 <nav>
-  <a class="nav-logo" href="./index.html"><em>the</em> DAILY STEPS</a>
-  <ul class="nav-links">
-    <li><a href="./index.html">Home</a></li>
-    <li><a href="./support.html">Support</a></li>
-    <li><a href="./privacy.html">Privacy</a></li>
-  </ul>
+  <div class="wrap">
+    <a class="nav-logo" href="./index.html">The Daily Steps</a>
+    <ul class="nav-links">
+      <li><a href="./index.html">Home</a></li>
+      <li><a href="./support.html">Support</a></li>
+      <li><a href="./privacy.html" class="here">Privacy</a></li>
+    </ul>
+  </div>
 </nav>
-
-<!-- HEADER -->
 <header>
-  <div class="blob"></div>
-  <div class="blob"></div>
-  <div class="header-inner">
-    <div class="header-badge">Legal</div>
-    <h1><em>Privacy</em> Policy</h1>
-    <p>The Daily Steps &nbsp;·&nbsp; Effective: February 20, 2026 &nbsp;·&nbsp; Last Updated: December 7, 2026</p>
+  <div class="wrap">
+    <div class="masthead">The Daily Steps</div>
+    <div class="dateline"><span>Legal notices</span><span class="mid">Privacy Policy</span><span class="hide-sm">Updated Dec 7, 2026</span></div>
+    <h1>Your Data Stays Home</h1>
+    <p class="deck">Effective February 20, 2026 · Last updated December 7, 2026</p>
   </div>
 </header>
-
 <main>
+  <div class="wrap">
+
 
   <!-- 1 -->
-  <div class="policy-section">
-    <span class="section-number">01</span>
+  <div class="card">
+    <span class="num">01</span>
     <h2>Introduction</h2>
     <p>The Daily Steps ("App", "we", "us", or "our") turns your walking into a cozy daily newspaper, written by Pip, our staff pigeon. It's made by an independent developer, and we keep your privacy simple:</p>
-    <div class="highlight-box">
+    <div class="box lav">
       <p><strong>Your health data never leaves your phone.</strong> No accounts, no ads, no tracking, and nothing is ever sold. The only things that leave your phone are gossip tips you choose to send.</p>
     </div>
     <p>This policy explains what the App uses, where it lives and who can see it. By using The Daily Steps, you agree to the practices described here.</p>
   </div>
 
   <!-- 2 -->
-  <div class="policy-section">
-    <span class="section-number">02</span>
+  <div class="card">
+    <span class="num">02</span>
     <h2>Health Data (Apple HealthKit)</h2>
     <p>With your permission, the App reads the following from Apple Health (read access only):</p>
     <ul>
@@ -387,15 +110,15 @@
       <li>Floors climbed</li>
     </ul>
     <p>They're used only to write your paper: today's progress, your daily front page, the Archive, streaks and widgets.</p>
-    <div class="orange-box">
+    <div class="box rose">
       <p>Health data stays <strong>on your device</strong>. It is never uploaded to any server, including ours. We never use it for advertising or marketing, never sell it, and never share it with anyone. The App never writes to or changes your health data.</p>
     </div>
     <p>You can turn access on or off anytime in the Health app: <strong>Sharing → Apps → The Daily Steps</strong>.</p>
   </div>
 
   <!-- 3 -->
-  <div class="policy-section">
-    <span class="section-number">03</span>
+  <div class="card">
+    <span class="num">03</span>
     <h2>What Stays on Your Phone</h2>
     <p>These are saved only on your device and shared only with the App's own widgets on that phone:</p>
     <ul>
@@ -407,15 +130,15 @@
   </div>
 
   <!-- 4 -->
-  <div class="policy-section">
-    <span class="section-number">04</span>
+  <div class="card">
+    <span class="num">04</span>
     <h2>The Daily Comic and Gossip</h2>
     <p>Each morning the App downloads that day's comic and Gossip Column from our server, hosted by <strong>Supabase</strong>. It's a one-way download: the App sends nothing about you to get it, and every reader gets the same paper.</p>
   </div>
 
   <!-- 5 -->
-  <div class="policy-section">
-    <span class="section-number">05</span>
+  <div class="card">
+    <span class="num">05</span>
     <h2>Gossip Tips You Send</h2>
     <p>If you use <strong>"Got a Tip?"</strong>, the App sends the editor only what you choose to include:</p>
     <ul>
@@ -424,15 +147,15 @@
       <li>Up to 3 photos, only if you attach them. Photos are resized and re-saved before sending, which removes hidden details like the location where they were taken.</li>
       <li>A random code made by the App, used only to limit each phone to 5 tips a day. It isn't your name, email or Apple ID, and it isn't used to track you.</li>
     </ul>
-    <div class="highlight-box">
+    <div class="box lav">
       <p>Tips are stored <strong>privately</strong> on our server (Supabase). Only the editor can read them, and nothing is shown to other readers unless the editor chooses it for the Gossip Column. Please only send photos of people who said it's okay.</p>
     </div>
     <p>To delete a tip you sent, email us with roughly when you sent it and what it said, and we'll remove it and its photos. Tips the editor doesn't use are deleted from time to time.</p>
   </div>
 
   <!-- 6 -->
-  <div class="policy-section">
-    <span class="section-number">06</span>
+  <div class="card">
+    <span class="num">06</span>
     <h2>What We Don't Do</h2>
     <ul>
       <li>No accounts or sign-ups</li>
@@ -443,8 +166,8 @@
   </div>
 
   <!-- 7 -->
-  <div class="policy-section">
-    <span class="section-number">07</span>
+  <div class="card">
+    <span class="num">07</span>
     <h2>Your Rights and Choices</h2>
     <h3>Health access</h3>
     <p>Grant or remove access anytime in the Health app: <strong>Sharing → Apps → The Daily Steps</strong>.</p>
@@ -453,15 +176,15 @@
   </div>
 
   <!-- 8 -->
-  <div class="policy-section">
-    <span class="section-number">08</span>
+  <div class="card">
+    <span class="num">08</span>
     <h2>Children's Privacy</h2>
     <p>The Daily Steps is not directed at children under 13, and we do not knowingly collect their information. If you believe a child sent us a tip, contact us and we'll delete it.</p>
   </div>
 
   <!-- 9 -->
-  <div class="policy-section">
-    <span class="section-number">09</span>
+  <div class="card">
+    <span class="num">09</span>
     <h2>Security</h2>
     <ul>
       <li>Data on your phone is protected by your device's security (passcode, Face ID, Touch ID)</li>
@@ -471,8 +194,8 @@
   </div>
 
   <!-- 10 -->
-  <div class="policy-section">
-    <span class="section-number">10</span>
+  <div class="card">
+    <span class="num">10</span>
     <h2>Services We Use</h2>
     <ul>
       <li><strong>Apple HealthKit</strong>: reading steps and floors climbed, on your device</li>
@@ -482,33 +205,30 @@
   </div>
 
   <!-- 11 -->
-  <div class="policy-section">
-    <span class="section-number">11</span>
+  <div class="card">
+    <span class="num">11</span>
     <h2>Changes to This Policy</h2>
     <p>If this policy changes, we'll update it here and change the "Last Updated" date at the top.</p>
   </div>
 
-  <!-- 12 - Contact -->
-  <div class="contact-card">
-    <h2>Questions? <em>Contact us.</em></h2>
-    <p>We'll respond to privacy-related inquiries within 30 days.</p>
-    <a class="contact-email" href="mailto:thedailystepsapp@gmail.com">
-      📧 thedailystepsapp@gmail.com
-    </a>
+  <div class="card contact">
+    <h2>Questions? Write to the editor.</h2>
+    <p>We'll answer privacy questions and deletion requests within 30 days.</p>
+    <a class="ticket" href="mailto:thedailystepsapp@gmail.com">thedailystepsapp@gmail.com</a>
   </div>
-
+  </div>
 </main>
-
-<!-- FOOTER -->
 <footer>
-  <div class="footer-links">
-    <a href="./index.html">Home</a>
-    <a href="./support.html">Support</a>
-    <a href="./privacy.html">Privacy Policy</a>
-    <a href="mailto:thedailystepsapp@gmail.com">thedailystepsapp@gmail.com</a>
+  <div class="wrap">
+    <div class="logo">The Daily Steps</div>
+    <div class="links">
+      <a href="https://apps.apple.com/us/app/thedailysteps/id6759303366" target="_blank" rel="noopener">App Store</a>
+      <a href="./support.html">Support</a>
+      <a href="./privacy.html">Privacy Policy</a>
+      <a href="mailto:thedailystepsapp@gmail.com">thedailystepsapp@gmail.com</a>
+    </div>
+    <p>© 2026 The Daily Steps. Reported by Pip, staff pigeon.</p>
   </div>
-  <p>© 2026 The Daily Steps. All rights reserved.</p>
 </footer>
-
 </body>
 </html>

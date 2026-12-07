@@ -3,663 +3,328 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Daily Steps — Track Your Steps, Hit Your Goal</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <title>The Daily Steps · Your walk, in the morning news</title>
+  <meta name="description" content="The Daily Steps turns your walking into a cozy daily newspaper, written by Pip, our staff pigeon. Free on the App Store." />
+  <meta name="apple-itunes-app" content="app-id=6759303366" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,500;1,9..144,700&family=Nunito:wght@400;600;800&family=Patrick+Hand&family=Patrick+Hand+SC&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
     :root {
-      --blue-light: #dce8f5;
-      --blue-mid: #b8d0ed;
-      --lavender: #e0d9f0;
-      --lavender2: #c8bfe8;
-      --orange: #f97316;
-      --orange-light: #fff0e6;
-      --ink: #1a1a2a;
-      --muted: #6b7280;
-      --surface: #f4f7fc;
-      --white: #ffffff;
+      --paper: #FBF3E6; --card: #fff; --ink: #4A3328; --ink-soft: #6E5446; --ink-quiet: #7A5A48;
+      --rule: #D9C7B3; --faded: #A08876; --rose: #C2536B; --rose-deep: #9E3550; --blush: #FFD6DE;
+      --peach: #FFE3D6; --mint: #DDF1E8; --mint-ink: #2F6B4E; --butter: #FFF0C2; --lavender: #F3ECFA;
+      --lavender-ink: #6C4F95; --sky: #EAF0FB; --col-off: #EADCCB;
     }
-
     html { scroll-behavior: smooth; }
+    body { font: 17px/1.6 "Nunito", system-ui, sans-serif; background: var(--paper); color: var(--ink); overflow-x: hidden; }
+    a { color: inherit; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+    .kicker { font: 800 12px/1 "Nunito"; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-quiet); }
+    .rule { border: 0; border-top: 3px double var(--ink); }
 
-    body {
-      font-family: 'Nunito', sans-serif;
-      background: var(--surface);
-      color: var(--ink);
-      overflow-x: hidden;
+    /* Nav */
+    nav { position: sticky; top: 0; z-index: 10; background: rgba(251,243,230,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule); }
+    nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 62px; }
+    .nav-logo { font: 26px "UnifrakturMaguntia", serif; text-decoration: none; }
+    .nav-links { display: flex; gap: 26px; list-style: none; }
+    .nav-links a { font: 800 13px "Nunito"; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; color: var(--ink-quiet); }
+    .nav-links a:hover { color: var(--rose); }
+
+    /* Ticket buttons, like the app */
+    .ticket { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: italic 700 18px "Fraunces", serif;
+      color: #fff; background: var(--rose); border: 2px solid var(--ink); border-radius: 10px; padding: 14px 26px;
+      box-shadow: 0 4px 0 var(--ink); transition: transform .08s, box-shadow .08s; }
+    .ticket:hover { transform: translateY(1px); box-shadow: 0 3px 0 var(--ink); }
+    .ticket:active { transform: translateY(4px); box-shadow: 0 0 0 var(--ink); }
+    .ticket.quiet { background: var(--card); color: var(--ink); }
+
+    /* Masthead hero */
+    .hero { padding: 36px 0 70px; }
+    .extra { text-align: center; font: 800 13px "Nunito"; letter-spacing: .3em; color: var(--rose); }
+    .masthead { text-align: center; font: clamp(54px, 10vw, 112px)/1.05 "UnifrakturMaguntia", serif; margin: 6px 0 10px; }
+    .dateline { display: flex; justify-content: space-between; gap: 12px; border-top: 3px double var(--ink); border-bottom: 1px solid var(--ink);
+      padding: 8px 0; font: 800 12px "Nunito"; letter-spacing: .1em; text-transform: uppercase; }
+    .dateline .mid { color: var(--rose); }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; margin-top: 44px; }
+    .hero h1 { font: 800 clamp(38px, 5vw, 58px)/1.05 "Fraunces", serif; letter-spacing: -.01em; }
+    .hero h1 b { color: var(--rose); }
+    .deck { font: italic 500 22px/1.4 "Fraunces", serif; color: var(--ink-soft); margin: 18px 0 8px; }
+    .byline { margin-bottom: 22px; }
+    .lead { max-width: 520px; margin-bottom: 30px; color: var(--ink-soft); }
+    .lead::first-letter { float: left; font: 800 64px/.85 "Fraunces", serif; color: var(--rose); margin: 6px 8px 0 0; }
+    .free { display: block; margin-top: 12px; font-size: 13px; color: var(--ink-quiet); }
+
+    /* The floating phone */
+    .hero-phone { position: relative; display: flex; justify-content: center; }
+    .phone { position: relative; width: 290px; aspect-ratio: 1206 / 2622; padding: 11px; background: #2E2420; border-radius: 48px;
+      box-shadow: 0 0 0 2px #594740 inset, 0 40px 70px -24px rgba(74,51,40,.45); }
+    .phone img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 38px; }
+    .phone::before { content: ""; position: absolute; top: 22px; left: 50%; transform: translateX(-50%); width: 84px; height: 24px; background: #000; border-radius: 20px; z-index: 1; }
+    .float { animation: floatPhone 5s ease-in-out infinite; }
+    @keyframes floatPhone { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-16px) rotate(1deg); } }
+    .pip { position: absolute; width: 140px; left: -30px; bottom: 40px; animation: bob 2.6s ease-in-out infinite; }
+    @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    .speech { position: absolute; left: -64px; bottom: 182px; background: var(--card); border: 2px solid var(--ink); border-radius: 12px;
+      padding: 8px 12px; font: 19px/1.2 "Patrick Hand", cursive; max-width: 170px; }
+    .speech::after { content: ""; position: absolute; bottom: -10px; left: 60px; width: 16px; height: 16px; background: var(--card);
+      border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: rotate(45deg); }
+    @media (prefers-reduced-motion: reduce) { .float, .pip { animation: none; } }
+
+    /* Inside the paper: features in columns */
+    section { padding: 64px 0; }
+    .section-head { text-align: center; margin-bottom: 36px; }
+    .section-head h2 { font: 800 clamp(30px, 4vw, 42px)/1.15 "Fraunces", serif; margin-top: 10px; }
+    .section-head h2 em { font-weight: 500; color: var(--rose); }
+    .columns { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 3px double var(--ink); }
+    .col { padding: 24px 22px 28px; border-bottom: 1px solid var(--rule); }
+    .col:not(:nth-child(3n)) { border-right: 1px solid var(--rule); }
+    .tag { display: inline-block; font: 800 11px "Nunito"; letter-spacing: .1em; text-transform: uppercase; padding: 5px 9px; border-radius: 5px; margin-bottom: 12px; }
+    .col h3 { font: 800 23px/1.2 "Fraunces", serif; margin-bottom: 8px; }
+    .col p { font-size: 15.5px; color: var(--ink-soft); }
+    .t-rose { background: var(--blush); color: var(--rose-deep); } .t-lav { background: var(--lavender); color: var(--lavender-ink); }
+    .t-mint { background: var(--mint); color: var(--mint-ink); } .t-butter { background: var(--butter); color: #7A5A10; }
+    .t-sky { background: var(--sky); color: #2F4F7A; } .t-peach { background: var(--peach); color: #8A4A2A; }
+    .typecols { display: flex; gap: 4px; margin-top: 12px; }
+    .typecols i { flex: 1; height: 8px; border-radius: 2px; background: var(--col-off); }
+    .typecols i.on { background: #E98A9F; }
+
+    /* Screens row */
+    .screens { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; margin-top: 52px; }
+    .screens figure { text-align: center; }
+    .screens .phone { width: 230px; border-radius: 40px; padding: 9px; }
+    .screens .phone img { border-radius: 32px; }
+    .screens .phone::before { top: 18px; width: 68px; height: 20px; }
+    figcaption { font: 18px "Patrick Hand", cursive; color: var(--ink-soft); margin-top: 14px; }
+
+    /* Today's gossip */
+    .gossip { background: var(--lavender); border-top: 3px double var(--ink); border-bottom: 3px double var(--ink); }
+    .gossip-card { display: grid; grid-template-columns: .9fr 1.1fr; gap: 40px; align-items: center; max-width: 940px; margin: 0 auto;
+      background: var(--card); border: 2px solid var(--ink); border-radius: 14px; padding: 34px; box-shadow: 0 6px 0 var(--ink); }
+    .gossip-art { background: #FDF6EC; border: 2px solid var(--ink); border-radius: 10px; aspect-ratio: 4 / 3.4; position: relative; overflow: hidden; margin: 0; }
+    .gossip-art img { width: 100%; height: 100%; object-fit: cover; object-position: 42% 60%; display: block; }
+    .gossip-art .sticker { position: absolute; right: 10px; bottom: 10px; width: 74px; height: 74px; background: #FDF6EC; border: 2px solid var(--ink);
+      border-radius: 50%; display: grid; place-items: center; transform: rotate(8deg); box-shadow: 0 3px 0 var(--ink); }
+    .gossip-art .sticker svg { width: 62px; }
+    .gossip-art .flash { position: absolute; right: 70px; bottom: 74px; font: 24px "Patrick Hand"; color: #fff; background: var(--rose);
+      border: 2px solid var(--ink); border-radius: 8px; padding: 0 8px; transform: rotate(-10deg); }
+    .gossip-label { font: italic 700 22px "Fraunces", serif; color: var(--lavender-ink); display: flex; justify-content: space-between; align-items: baseline; }
+    .gossip h3 { font: 40px/1.05 "Patrick Hand SC", cursive; margin: 10px 0 6px; }
+    .gossip .tagline { font: 22px/1.25 "Patrick Hand", cursive; color: var(--ink-soft); margin-bottom: 12px; }
+    .gossip .story { font-size: 15.5px; color: var(--ink); }
+    .gossip .story::first-letter { float: left; font: 48px/.9 "Patrick Hand SC"; color: var(--lavender-ink); margin: 4px 6px 0 0; }
+    .gossip .note { margin-top: 16px; font-size: 13px; color: var(--ink-quiet); }
+
+    /* Numbers row, like the app */
+    .numbers { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); }
+    .numbers div { text-align: center; padding: 22px 10px; }
+    .numbers div + div { border-left: 1.5px solid var(--ink); }
+    .numbers b { display: block; font: 800 40px/1.1 "Fraunces", serif; }
+    .numbers span { font: 800 12px "Nunito"; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-quiet); }
+
+    /* Bottom call */
+    .closer { text-align: center; padding: 80px 0 90px; }
+    .closer h2 { font: 800 clamp(34px, 5vw, 52px)/1.1 "Fraunces", serif; }
+    .closer h2 em { font-weight: 500; color: var(--rose); }
+    .closer p { color: var(--ink-soft); margin: 14px 0 30px; }
+    .closer .row { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    footer { border-top: 3px double var(--ink); padding: 30px 0 40px; text-align: center; font-size: 14px; color: var(--ink-quiet); }
+    footer .logo { font: 30px "UnifrakturMaguntia"; color: var(--ink); }
+    footer .links { display: flex; gap: 26px; justify-content: center; flex-wrap: wrap; margin: 10px 0 12px; }
+    footer a { font-weight: 800; text-decoration: none; }
+    footer a:hover { color: var(--rose); }
+
+    @media (max-width: 860px) {
+      .hero-grid, .gossip-card { grid-template-columns: 1fr; }
+      .hero-phone { margin-top: 20px; }
+      .columns { grid-template-columns: 1fr 1fr; }
+      .col:not(:nth-child(3n)) { border-right: 0; }
+      .col:nth-child(odd) { border-right: 1px solid var(--rule); }
+      .numbers { grid-template-columns: 1fr 1fr; }
+      .numbers div:nth-child(3) { border-left: 0; }
+      .numbers div:nth-child(n+3) { border-top: 1.5px solid var(--ink); }
     }
-
-    /* ── BLOBS ── */
-    .blob {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(60px);
-      opacity: 0.7;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    /* ── NAV ── */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 16px 40px;
-      background: rgba(255,250,247,0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(180,200,230,0.4);
-    }
-
-    .nav-logo {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.2rem;
-      color: var(--ink);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .nav-logo span {
-      font-style: italic;
-      font-weight: 400;
-      font-size: 1rem;
-      color: var(--muted);
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 28px;
-      list-style: none;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      color: var(--muted);
-      font-size: 0.875rem;
-      font-weight: 600;
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover { color: var(--ink); }
-
-    /* ── HERO ── */
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 120px 40px 80px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero .blob:nth-child(1) {
-      width: 500px; height: 500px;
-      background: var(--blue-light);
-      top: -100px; left: -150px;
-    }
-    .hero .blob:nth-child(2) {
-      width: 400px; height: 400px;
-      background: var(--lavender);
-      top: -80px; right: -100px;
-    }
-    .hero .blob:nth-child(3) {
-      width: 350px; height: 350px;
-      background: var(--blue-mid);
-      bottom: -80px; left: 20%;
-    }
-
-    .hero-inner {
-      position: relative;
-      z-index: 1;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 60px;
-      align-items: center;
-      max-width: 1100px;
-      width: 100%;
-    }
-
-    .hero-text { }
-
-    .hero-eyebrow {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--muted);
-      background: var(--lavender);
-      padding: 5px 14px;
-      border-radius: 20px;
-      margin-bottom: 24px;
-    }
-
-    .hero-title {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(3rem, 6vw, 5rem);
-      line-height: 1.1;
-      margin-bottom: 24px;
-      color: var(--ink);
-    }
-
-    .hero-title em {
-      font-style: italic;
-      font-weight: 400;
-    }
-
-    .hero-desc {
-      font-size: 1.1rem;
-      color: var(--muted);
-      line-height: 1.7;
-      font-weight: 400;
-      max-width: 440px;
-      margin-bottom: 40px;
-    }
-
-    .hero-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--ink);
-      color: #fff;
-      font-family: 'Nunito', sans-serif;
-      font-weight: 700;
-      font-size: 0.95rem;
-      padding: 16px 32px;
-      border-radius: 50px;
-      text-decoration: none;
-      transition: transform 0.2s, box-shadow 0.2s;
-      cursor: default;
-      opacity: 0.6;
-    }
-
-    .hero-cta.active {
-      opacity: 1;
-      cursor: pointer;
-    }
-
-    .hero-cta.active:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 16px 40px rgba(28,20,16,0.2);
-    }
-
-    .cta-soon {
-      font-size: 0.75rem;
-      font-weight: 400;
-      opacity: 0.7;
-      margin-left: 4px;
-    }
-
-    .hero-phone {
-      position: relative;
-      display: flex;
-      justify-content: center;
-    }
-
-    .phone-wrap {
-      position: relative;
-      width: 280px;
-    }
-
-    .phone-wrap img {
-      width: 100%;
-      border-radius: 36px;
-      box-shadow: 0 40px 80px rgba(28,20,16,0.18), 0 10px 30px rgba(180,200,230,0.4);
-      animation: floatPhone 4s ease-in-out infinite;
-    }
-
-    @keyframes floatPhone {
-      0%, 100% { transform: translateY(0px) rotate(-2deg); }
-      50% { transform: translateY(-16px) rotate(-2deg); }
-    }
-
-    /* ── FEATURES SECTION ── */
-    .features {
-      padding: 120px 40px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .features .blob:nth-child(1) {
-      width: 600px; height: 400px;
-      background: var(--blue-light);
-      top: 0; right: -200px;
-    }
-
-    .section-header {
-      text-align: center;
-      max-width: 600px;
-      margin: 0 auto 80px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .section-label {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 16px;
-      display: block;
-    }
-
-    .section-title {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(2rem, 4vw, 3rem);
-      line-height: 1.2;
-      color: var(--ink);
-    }
-
-    .section-title em { font-style: italic; font-weight: 400; }
-
-    /* ── FEATURE ROWS ── */
-    .feature-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 60px;
-      align-items: center;
-      max-width: 1000px;
-      margin: 0 auto 100px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .feature-row.reverse { direction: rtl; }
-    .feature-row.reverse > * { direction: ltr; }
-
-    .feature-phone {
-      display: flex;
-      justify-content: center;
-    }
-
-    .feature-phone img {
-      width: 240px;
-      border-radius: 32px;
-      box-shadow: 0 30px 60px rgba(28,20,16,0.12), 0 8px 24px rgba(180,200,230,0.4);
-      transition: transform 0.4s ease;
-    }
-
-    .feature-phone img:hover {
-      transform: translateY(-8px) scale(1.02);
-    }
-
-    .feature-content { }
-
-    .feature-tag {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      padding: 4px 12px;
-      border-radius: 20px;
-      margin-bottom: 16px;
-    }
-
-    .tag-peach { background: var(--blue-light); color: #1a4a7a; }
-    .tag-pink  { background: var(--lavender); color: #4a2a8a; }
-    .tag-yellow{ background: var(--orange-light); color: #b84a00; }
-
-    .feature-title {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(1.6rem, 3vw, 2.2rem);
-      line-height: 1.2;
-      margin-bottom: 16px;
-      color: var(--ink);
-    }
-
-    .feature-title em { font-style: italic; font-weight: 400; }
-
-    .feature-desc {
-      font-size: 1rem;
-      color: var(--muted);
-      line-height: 1.7;
-      font-weight: 400;
-    }
-
-    .feature-bullets {
-      list-style: none;
-      margin-top: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .feature-bullets li {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      font-size: 0.9rem;
-      color: var(--muted);
-      font-weight: 500;
-    }
-
-    .feature-bullets li::before {
-      content: '✦';
-      color: var(--orange);
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-
-    /* ── STATS STRIP ── */
-    .stats {
-      background: var(--ink);
-      padding: 60px 40px;
-      display: flex;
-      justify-content: center;
-      gap: 80px;
-      flex-wrap: wrap;
-    }
-
-    .stat {
-      text-align: center;
-      color: #fff;
-    }
-
-    .stat-number {
-      font-family: 'Playfair Display', serif;
-      font-size: 3rem;
-      font-weight: 700;
-      line-height: 1;
-      margin-bottom: 8px;
-    }
-
-    .stat-number em {
-      font-style: italic;
-      font-weight: 400;
-      color: #f9a87a;
-    }
-
-    .stat-label {
-      font-size: 0.875rem;
-      font-weight: 500;
-      opacity: 0.6;
-      letter-spacing: 0.05em;
-    }
-
-    /* ── BOTTOM CTA ── */
-    .bottom-cta {
-      padding: 120px 40px;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .bottom-cta .blob:nth-child(1) {
-      width: 500px; height: 400px;
-      background: var(--blue-light);
-      bottom: -100px; left: -100px;
-    }
-    .bottom-cta .blob:nth-child(2) {
-      width: 400px; height: 400px;
-      background: var(--lavender);
-      top: -80px; right: -100px;
-    }
-
-    .bottom-cta-inner {
-      position: relative;
-      z-index: 1;
-    }
-
-    .bottom-cta h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(2rem, 5vw, 3.5rem);
-      margin-bottom: 16px;
-      color: var(--ink);
-    }
-
-    .bottom-cta h2 em { font-style: italic; font-weight: 400; }
-
-    .bottom-cta p {
-      font-size: 1.1rem;
-      color: var(--muted);
-      margin-bottom: 40px;
-      font-weight: 400;
-    }
-
-    .coming-soon-badge {
-      display: inline-block;
-      background: var(--ink);
-      color: #fff;
-      font-weight: 700;
-      font-size: 1rem;
-      padding: 18px 40px;
-      border-radius: 50px;
-      opacity: 0.5;
-    }
-
-    /* ── FOOTER ── */
-    footer {
-      background: var(--ink);
-      color: rgba(255,255,255,0.5);
-      padding: 40px;
-      text-align: center;
-      font-size: 0.85rem;
-    }
-
-    footer a {
-      color: rgba(255,255,255,0.7);
-      text-decoration: none;
-      font-weight: 600;
-      transition: color 0.2s;
-    }
-
-    footer a:hover { color: #fff; }
-
-    footer .footer-links {
-      display: flex;
-      justify-content: center;
-      gap: 32px;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-    }
-
-    /* ── ANIMATIONS ── */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(24px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    .hero-eyebrow { animation: fadeUp 0.6s ease both 0.1s; }
-    .hero-title   { animation: fadeUp 0.6s ease both 0.2s; }
-    .hero-desc    { animation: fadeUp 0.6s ease both 0.3s; }
-    .hero-cta     { animation: fadeUp 0.6s ease both 0.4s; }
-    .hero-phone   { animation: fadeUp 0.8s ease both 0.3s; }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 768px) {
-      nav { padding: 16px 20px; }
+    @media (max-width: 560px) {
       .nav-links { display: none; }
-
-      .hero { padding: 100px 24px 60px; }
-      .hero-inner {
-        grid-template-columns: 1fr;
-        text-align: center;
-        gap: 40px;
-      }
-      .hero-desc { margin: 0 auto 40px; }
-      .phone-wrap { width: 220px; }
-
-      .features { padding: 80px 24px; }
-      .feature-row {
-        grid-template-columns: 1fr;
-        gap: 40px;
-        margin-bottom: 60px;
-        text-align: center;
-      }
-      .feature-row.reverse { direction: ltr; }
-      .feature-phone img { width: 200px; }
-      .feature-bullets li { justify-content: center; }
-
-      .stats { gap: 40px; padding: 48px 24px; }
-      .bottom-cta { padding: 80px 24px; }
-      footer { padding: 32px 24px; }
+      .columns { grid-template-columns: 1fr; }
+      .col:nth-child(odd) { border-right: 0; }
+      .dateline .hide-sm { display: none; }
+      .speech { left: -10px; }
+      .pip { left: -10px; width: 110px; }
     }
   </style>
 </head>
 <body>
 
-<!-- NAV -->
 <nav>
-  <div class="nav-logo">
-    <em>the</em> DAILY STEPS
+  <div class="wrap">
+    <a class="nav-logo" href="./index.html">The Daily Steps</a>
+    <ul class="nav-links">
+      <li><a href="#inside">Inside the paper</a></li>
+      <li><a href="#gossip">Gossip</a></li>
+      <li><a href="./support.html">Support</a></li>
+      <li><a href="./privacy.html">Privacy</a></li>
+    </ul>
   </div>
-  <ul class="nav-links">
-    <li><a href="#features">Features</a></li>
-    <li><a href="./support.html">Support</a></li>
-    <li><a href="./privacy.html">Privacy</a></li>
-  </ul>
 </nav>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="blob"></div>
-  <div class="blob"></div>
-  <div class="blob"></div>
+<header class="hero">
+  <div class="wrap">
+    <div class="extra">EXTRA! EXTRA!</div>
+    <div class="masthead">The Daily Steps</div>
+    <div class="dateline"><span>Vol. 2</span><span class="mid">All the steps fit to print</span><span class="hide-sm">Free on iPhone</span></div>
 
-  <div class="hero-inner">
-    <div class="hero-text">
-      <div class="hero-eyebrow">🚶 Now Available on iOS</div>
-      <h1 class="hero-title">
-        <em>The</em><br>Daily<br>Steps
-      </h1>
-      <p class="hero-desc">
-        Your steps, as a cozy daily newspaper. Every morning Pip, our staff pigeon,
-        prints a front page about yesterday's walk, with comics, gossip and your goal.
-      </p>
-      <a class="hero-cta" href="https://apps.apple.com/us/app/thedailysteps/id6759303366" target="_blank" rel="noopener">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-        Download on the App Store
-      </a>
-    </div>
+    <div class="hero-grid">
+      <div>
+        <div class="kicker" style="color:var(--rose)">Breaking news</div>
+        <h1 style="margin-top:10px">Local Walker's Steps Make the <b>Front Page</b></h1>
+        <p class="deck">Every morning, a cozy newspaper about yesterday's walk.</p>
+        <div class="kicker byline">By Pip, staff pigeon</div>
+        <p class="lead">The Daily Steps turns your step count into a daily paper. Walk, and today's edition is set in type, one column per 1,000 steps. Wake up to a front page about yesterday, a new comic, and a little gossip from around town.</p>
+        <a class="ticket" href="https://apps.apple.com/us/app/thedailysteps/id6759303366" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg> Download on the App Store</a>
+        <span class="free">Free · iPhone · Your health data stays on your phone</span>
+      </div>
 
-    <div class="hero-phone">
-      <div class="phone-wrap">
-       
-        <img src="screenshot-1.png" alt="The Daily Steps app showing step count and weekly progress" />
+      <div class="hero-phone">
+        <div class="phone float">
+          <img src="app-front-page.jpg" alt="The Daily Steps app's Front Page: Now Printing 391 Steps and Counting, and Saturday's front page about 10,631 steps" />
+        </div>
+        <div class="speech">Hot off the press!</div>
+        <svg class="pip" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 84 84">
+<ellipse cx="11" cy="40" rx="5" ry="9" fill="#B4C1DC" transform="rotate(20 11 40)"/><ellipse cx="52" cy="26" rx="4.5" ry="9" fill="#B4C1DC" transform="rotate(35 52 26)"/>
+<ellipse cx="30" cy="38" rx="20" ry="17" fill="#C9D3E8"/>
+<circle cx="30" cy="22" r="13" fill="#C9D3E8"/>
+<path d="M17 16 Q30 2 43 16 Z" fill="#E98A9F"/>
+<rect x="15" y="15" width="30" height="4" rx="2" fill="#C2536B"/>
+<path d="M22.5 24 Q25 20.8 27.5 24 M32.5 24 Q35 20.8 37.5 24" fill="none" stroke="#4A3328" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="21" cy="28" rx="3" ry="2" fill="#F7A9B8"/><ellipse cx="39" cy="28" rx="3" ry="2" fill="#F7A9B8"/>
+<path d="M27 27 L30 31 L33 27 Z" fill="#F2B544"/>
+<ellipse cx="23" cy="55" rx="4" ry="2" fill="#F2B544"/><ellipse cx="37" cy="55" rx="4" ry="2" fill="#F2B544"/>
+</svg>
       </div>
     </div>
   </div>
-</section>
+</header>
 
-<!-- FEATURES -->
-<section class="features" id="features">
-  <div class="blob"></div>
-
-  <div class="section-header">
-    <span class="section-label">Features</span>
-    <h2 class="section-title">Everything you need to<br><em>move more every day</em></h2>
-  </div>
-
-  <!-- Feature 1 -->
-  <div class="feature-row">
-    <div class="feature-phone">
-     
-      <img src="screenshot-2.png" alt="Set a daily step goal and track weekly progress" />
+<section id="inside">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Inside today's paper</div>
+      <h2>Everything fit to print,<br><em>about your walk</em></h2>
     </div>
-    <div class="feature-content">
-      <span class="feature-tag tag-peach">Step Goals</span>
-      <h3 class="feature-title">Set your goal.<br><em>Own your progress.</em></h3>
-      <p class="feature-desc">Set a personal daily step goal that's right for you — then watch your weekly progress unfold day by day.</p>
-      <ul class="feature-bullets">
-        <li>Personalized daily step goal</li>
-        <li>Live step count synced from Apple Health</li>
-        <li>Weekly progress rings for every day</li>
-        <li>Day streak to keep you motivated</li>
-      </ul>
-    </div>
-  </div>
 
-  <!-- Feature 2 -->
-  <div class="feature-row reverse">
-    <div class="feature-phone">
-     
-      <img src="screenshot-3.png" alt="Join a challenge and push yourself further" />
+    <div class="columns">
+      <div class="col">
+        <span class="tag t-rose">Today's Edition</span>
+        <h3>Watch your paper being set in type</h3>
+        <p>Every 1,000 steps fills a column. Fill them all and tomorrow's paper goes to print.</p>
+        <div class="typecols" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="col">
+        <span class="tag t-butter">The Front Page</span>
+        <h3>Your walk is the headline</h3>
+        <p>Big day? Front-page news. Stairs, late-night snack runs and long couch sessions all make the paper, reported by Pip.</p>
+      </div>
+      <div class="col">
+        <span class="tag t-sky">The Funnies</span>
+        <h3>A new comic every morning</h3>
+        <p>Starring Pip, our staff pigeon. Snow days, holiday parties and sneaker drama included.</p>
+      </div>
+      <div class="col">
+        <span class="tag t-lav">The Gossip Column</span>
+        <h3>Juicy news, the Rumor Mill and your tips</h3>
+        <p>Read the day's scoop, bet on whether you'll hit your goal tomorrow, and send the editor your own gossip.</p>
+      </div>
+      <div class="col">
+        <span class="tag t-peach">The Archive</span>
+        <h3>Every day becomes a back issue</h3>
+        <p>Flip through your week and month, and reread any front page from your walking history.</p>
+      </div>
+      <div class="col">
+        <span class="tag t-mint">Your Press Pass</span>
+        <h3>Goals, rest days and widgets</h3>
+        <p>Set your goal, pick rest days that keep your streak safe, see your goal history, and keep today's paper on your Home Screen.</p>
+      </div>
     </div>
-    <div class="feature-content">
-      <span class="feature-tag tag-pink">Challenges</span>
-      <h3 class="feature-title">Push yourself<br><em>further.</em></h3>
-      <p class="feature-desc">Ready to level up? Enroll in a step challenge and track your progress alongside your personal goal.</p>
-      <ul class="feature-bullets">
-        <li>Multiple challenges to choose from</li>
-        <li>Challenge goal runs alongside personal goal</li>
-        <li>Track streak, remaining days & progress</li>
-        <li>Daily goal completion celebrations 🎉</li>
-      </ul>
-    </div>
-  </div>
 
-  <!-- Feature 3 -->
-  <div class="feature-row">
-    <div class="feature-phone">
-      
-      <img src="screenshot-4.png" alt="Choose from different fun challenges" />
-    </div>
-    <div class="feature-content">
-      <span class="feature-tag tag-yellow">Variety</span>
-      <h3 class="feature-title">Fun challenges<br><em>for every level.</em></h3>
-      <p class="feature-desc">From 7K Everyday to 10K Monday — pick a challenge that matches where you are and where you want to be.</p>
-      <ul class="feature-bullets">
-        <li>10K Everyday — 7 days of 10,000 steps</li>
-        <li>10K Monday — start your week strong</li>
-        <li>7K Everyday — great for beginners</li>
-        <li>More challenges added regularly</li>
-      </ul>
-    </div>
-  </div>
-
-</section>
-
-<!-- STATS -->
-<div class="stats">
-  <div class="stat">
-    <div class="stat-number">10<em>K</em></div>
-    <div class="stat-label">Steps a day goal</div>
-  </div>
-  <div class="stat">
-    <div class="stat-number">7</div>
-    <div class="stat-label">Days tracked weekly</div>
-  </div>
-  <div class="stat">
-    <div class="stat-number">3<em>+</em></div>
-    <div class="stat-label">Challenges to join</div>
-  </div>
-  <div class="stat">
-    <div class="stat-number">0<em>$</em></div>
-    <div class="stat-label">Cost to get started</div>
-  </div>
-</div>
-
-<!-- BOTTOM CTA -->
-<section class="bottom-cta">
-  <div class="blob"></div>
-  <div class="blob"></div>
-  <div class="bottom-cta-inner">
-    <h2>Start walking.<br><em>Start today.</em></h2>
-    <p>Your steps are already being counted. All you need is a goal.</p>
-    <a class="coming-soon-badge" href="https://apps.apple.com/us/app/thedailysteps/id6759303366" target="_blank" rel="noopener" style="opacity:1; text-decoration:none;">🍎 Download on the App Store</a>
-    <div style="margin-top:24px;">
-      <a href="./support.html" style="display:inline-block; background:#fff; color:#1a1a2a; font-family:Nunito,sans-serif; font-weight:700; font-size:0.95rem; padding:14px 32px; border-radius:50px; text-decoration:none; border:2px solid #b8d0ed;">
-        💬 Visit Support Page
-      </a>
+    <div class="screens">
+      <figure>
+        <div class="phone"><img src="app-gossip.jpg" alt="The Gossip Column in the app, with Pip's exclusive paparazzi photo" loading="lazy" /></div>
+        <figcaption>The Gossip Column</figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><img src="app-goal.jpg" alt="The Editor's Desk page in the app, where you choose your daily step goal" loading="lazy" /></div>
+        <figcaption>Pick your daily goal</figcaption>
+      </figure>
     </div>
   </div>
 </section>
 
-<!-- FOOTER -->
+<section class="gossip" id="gossip">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">From the Gossip Column</div>
+      <h2>This week's <em>scoop</em></h2>
+    </div>
+    <article class="gossip-card">
+      <figure class="gossip-art">
+        <img src="gossip-storytime.jpg" alt="A children's story time at Barnes &amp; Noble: a bookseller reads a picture book to four kids in winter coats" loading="lazy" />
+        <span class="flash" aria-hidden="true">snap!</span>
+        <span class="sticker" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 84 84">
+<ellipse cx="11" cy="40" rx="5" ry="9" fill="#B4C1DC" transform="rotate(20 11 40)"/><ellipse cx="49" cy="40" rx="5" ry="9" fill="#B4C1DC" transform="rotate(-20 49 40)"/>
+<ellipse cx="30" cy="38" rx="20" ry="17" fill="#C9D3E8"/>
+<circle cx="30" cy="22" r="13" fill="#C9D3E8"/>
+<path d="M17 16 Q30 2 43 16 Z" fill="#E98A9F"/>
+<rect x="15" y="15" width="30" height="4" rx="2" fill="#C2536B"/>
+<rect x="20" y="20" width="9" height="6" rx="2" fill="#4A3328"/><rect x="31" y="20" width="9" height="6" rx="2" fill="#4A3328"/><rect x="29" y="22" width="2" height="1.2" fill="#4A3328"/>
+<path d="M27 27 L30 31 L33 27 Z" fill="#F2B544"/>
+<ellipse cx="23" cy="55" rx="4" ry="2" fill="#F2B544"/><ellipse cx="37" cy="55" rx="4" ry="2" fill="#F2B544"/>
+</svg></span>
+      </figure>
+      <div>
+        <div class="gossip-label">The Gossip Column <span class="kicker">Section D</span></div>
+        <h3>Pigeon Spotted Reading at Barnes &amp; Noble!</h3>
+        <p class="tagline">Spotted: B&amp;N hosts children's story time…</p>
+        <p class="story">Every day this December, Barnes &amp; Noble is hosting story time for the town's smallest readers. On the reading list: <i>The Polar Express</i> and, in a move Pip is calling "long overdue representation," <i>Don't Let the Pigeon Drive the Sleigh!</i> Witnesses report tiny listeners bundled up in big winter coats, and at least one grown-up whispering, "It's so cute, I want a lil human." Pip has not confirmed whether he'll be driving any sleighs this year.</p>
+        <p class="note">New gossip lands in the app every morning.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="numbers">
+      <div style="background:var(--peach)"><b>1</b><span>Pigeon reporter</span></div>
+      <div style="background:var(--mint)"><b>365</b><span>Front pages a year</span></div>
+      <div style="background:var(--butter)"><b>0</b><span>Ads</span></div>
+      <div style="background:var(--blush)"><b>$0</b><span>To start walking</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="closer">
+  <div class="wrap">
+    <h2>Start walking.<br><em>Make headlines.</em></h2>
+    <p>Your steps are already being counted. All you need is a paper.</p>
+    <div class="row">
+      <a class="ticket" href="https://apps.apple.com/us/app/thedailysteps/id6759303366" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg> Download on the App Store</a>
+      <a class="ticket quiet" href="./support.html">Visit the help desk</a>
+    </div>
+  </div>
+</section>
+
 <footer>
-  <div class="footer-links">
-    <a href="./support.html">Support</a>
-    <a href="./privacy.html">Privacy Policy</a>
-    <a href="mailto:thedailystepsapp@gmail.com">thedailystepsapp@gmail.com</a>
+  <div class="wrap">
+    <div class="logo">The Daily Steps</div>
+    <div class="links">
+      <a href="https://apps.apple.com/us/app/thedailysteps/id6759303366" target="_blank" rel="noopener">App Store</a>
+      <a href="./support.html">Support</a>
+      <a href="./privacy.html">Privacy Policy</a>
+      <a href="mailto:thedailystepsapp@gmail.com">thedailystepsapp@gmail.com</a>
+    </div>
+    <p>© 2026 The Daily Steps. Reported by Pip, staff pigeon.</p>
   </div>
-  <p>© 2026 The Daily Steps. All rights reserved.</p>
 </footer>
 
 </body>
